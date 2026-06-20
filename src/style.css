@@ -5,12 +5,14 @@
     --main-font: "Inter";
 }
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-    font-family: var(--main-font);
-
-}
+    @layer base {
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+    }
 
 
 body {
@@ -45,3 +47,17 @@ html {
     animation: rotation 7s ease-in-out infinite;
   
 }
+
+
+
+.form-input {
+    border: 1px solid ar(--main-blue);
+    outline: none;
+  transition: border-color 0.2s ease-in-out; /* Makes the transition smooth */
+}
+
+.form-input:focus {
+  border-color: var(--main-blue); /* Uses your CSS variable */
+}
+
+
