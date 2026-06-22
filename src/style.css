@@ -53,11 +53,31 @@ html {
 .form-input {
     border: 1px solid ar(--main-blue);
     outline: none;
-  transition: border-color 0.2s ease-in-out; /* Makes the transition smooth */
+  transition: border-color 0.2s ease-in-out; 
 }
 
 .form-input:focus {
-  border-color: var(--main-blue); /* Uses your CSS variable */
+  border-color: var(--main-blue);
+}
+
+@keyframes buttonClick {
+    50%{
+        transform: translateY(5px);
+    }
+    100%{
+        transform: translateY(0px);
+
+    }
+
+}
+
+.formButton:active{
+    animation: buttonClick 0.2s ease-in-out forwards;
+}
+
+input:focus{
+    border: 2.5px solid var(--main-blue) !important;
+
 }
 
 

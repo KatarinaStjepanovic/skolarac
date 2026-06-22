@@ -1,10 +1,17 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
+import { UserContext } from "../assets/UserContext";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEye, faEyeSlash } from "@fortawesome/free-solid-svg-icons";
 
 function FormInput(props) {
-  const { label, icon, content, ...inputProps } = props;
-  const [showPassord, setShowPassword] = useState(false);
+  const { label, icon, content,inputRef,focusInput, ...inputProps } = props;
+  const {user, setUser} = useContext(UserContext)
+  const [showPassword, setShowPassword] = useState(false);
+
+  const handleChange = (e) => {
+    const {value, name}= e.target;
+    setUser((prev) => ({...prev, [name]: value}))
+  }
 
   return (
     <div className="flex flex-col gap-2 relative">
@@ -15,11 +22,14 @@ function FormInput(props) {
         </div>
       </div>
       <input
+      onChange={(e) => handleChange(e)}
         className="form-input border border-2 p-3.5 w-full rounded-full pl-10 pr-20 "
+        ref={inputRef}
+        onKeyUp={(e) => focusInput(e, props.id)}
         {...inputProps}
         type={
           props.type === "password"
-            ? showPassord
+            ? showPassword
               ? "text"
               : "password"
             : props.type
@@ -31,11 +41,11 @@ function FormInput(props) {
             onClick={() => {
               setShowPassword((prev) => !prev);
             }}
-            icon={showPassord ? faEye : faEyeSlash}
+            icon={showPassword ? faEye : faEyeSlash}
           />
         </div>
       )}
-      <div className="opacity-20 pl-5 text-s">{content}</div>
+      <div className="opacity-20 pl-5 text-xs">{content}</div>
     </div>
   );
 }

@@ -1,11 +1,12 @@
-import React, { StrictMode } from "react";
+import React, { StrictMode, useContext } from "react";
 import { createRoot } from "react-dom/client";
-import LoginPage from "./Pages/LoginPage";
+import App from "./App";
+
 
 const root = document.getElementById("root");
 createRoot(root).render(
     <StrictMode>
-        <LoginPage/>
+        <App/>
     </StrictMode>
 )
 

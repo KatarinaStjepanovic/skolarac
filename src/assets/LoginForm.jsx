@@ -7,6 +7,7 @@ import MainData from "./MainData";
 
 function LoginForm() {
   const [showInfo, setShowInfo] = useState(false);
+  const [page, setPage] = useState(1);
 
   return (
     <div className="bg-white h-170 w-150 rounded-[10%] relative text-(--main-blue)">
@@ -19,7 +20,11 @@ function LoginForm() {
           className="text-(--main-blue) height border-black"
         />
       </div>
-      {showInfo ? <FormInfo /> : <MainData/>}
+      {showInfo ? <FormInfo /> : 
+      page == 1 ? <MainData /> :
+      page == 2 ? < SchoolData /> :
+      < AboutMeData />
+    }
     </div>
   );
 }
