@@ -2,11 +2,7 @@ import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 
-function FormButton({ type, setPage }) {
-
-    const clicked = () => {
-      
-    }  
+function FormButton({ type, setPage, validateForm, canClick }) {
 
   return (
     <div
@@ -16,7 +12,8 @@ function FormButton({ type, setPage }) {
         {type == "next" ? "Sledeće" : type == "prev" ? "Prethodna" : "Završi"}
       </div>
       <div
-        className={`formButton bg-(--main-blue) cursor-pointer rounded-full flex items-center justify-center h-10 w-10 ${type == "prev" && " rotate-[-180deg]"} `}
+        className={`formButton ${canClick? 'bg-(--main-blue)' : '' }  cursor-pointer rounded-full flex items-center justify-center h-10 w-10 ${type == "prev" && " rotate-[-180deg]"} `}
+        onClick={validateForm}
       >
         <FontAwesomeIcon icon={faArrowRight} className="text-white" />
       </div>

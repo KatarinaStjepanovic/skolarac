@@ -1,18 +1,18 @@
-import React from "react";
+import React, { useContext, useRef, useState } from "react";
 import FormInput from "../components/FormInput";
 import { faPen, faEnvelope, faLock } from "@fortawesome/free-solid-svg-icons";
 import DateOfBirthInput from "../components/DateOfBirthInput";
 import FormButton from "../components/FormButton";
-import { useRef } from "react";
+import { UserContext } from "./UserContext";
 
-//handle onClick event for button, validate form
+//form button validation and click
 
 const mainDataForm = [
   {
     id: 1,
     label: "Ime i prezime",
     type: "text",
-    name: "Imeiprezime",
+    name: "imeiprezime",
     placeholder: "Marko Marković",
     icon: faPen,
     content: "",
@@ -39,15 +39,30 @@ const mainDataForm = [
 
 function MainData() {
   const inputArrayRefs = useRef([]);
+  const { userData } = useContext(UserContext);
+  const [canClick, setCanClick] = useState(false);
 
   const focusInput = (e, index) => {
     e.preventDefault();
-   if(event.keyCode === 13)
-    inputArrayRefs.current[index + 1]?.focus();
+    if (event.keyCode === 13) {
+      inputArrayRefs.current[index + 1]?.focus();
+    }
+  };
+
+  const validateForm = () => {
+    const mainDiv = document.getElementById("mainDiv");
+    const inputs = mainDiv.querySelectorAll("input");
+
+    let click = true;
+    inputs.forEach((input) => {
+      if (input.classList.contains("errorClass")) setCanClick(click);
+    });
+
+    setCanClick(click);
   };
 
   return (
-    <div className="mt-8">
+    <div className="mt-8" id="mainDiv">
       <div className="text-right right-[10%] relative">
         <div className="font-bold text-4xl">Dobrodošao!</div>
         <div className="opacity-50 mt-2">
@@ -60,8 +75,7 @@ function MainData() {
             <FormInput
               key={obj.id}
               {...obj}
-
-              focusInput = {focusInput}
+              focusInput={focusInput}
               inputRef={(node) => {
                 if (node) {
                   inputArrayRefs.current[obj.id] = node;
@@ -82,7 +96,11 @@ function MainData() {
             Uloguj se
           </div>
         </div>
-        <FormButton type="next" />
+        <FormButton
+          type="next"
+          validateForm={validateForm}
+          canClick={canClick}
+        />
       </div>
     </div>
   );

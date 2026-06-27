@@ -76,8 +76,12 @@ html {
 }
 
 input:focus{
-    border: 2.5px solid var(--main-blue) !important;
+    border: 2.5px solid var(--main-blue);
 
+}
+
+.errorClass{
+    border-color:  red !important;
 }
 
 

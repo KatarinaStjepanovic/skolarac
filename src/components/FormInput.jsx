@@ -4,14 +4,39 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEye, faEyeSlash } from "@fortawesome/free-solid-svg-icons";
 
 function FormInput(props) {
-  const { label, icon, content,inputRef,focusInput, ...inputProps } = props;
-  const {user, setUser} = useContext(UserContext)
+  const { label, icon, content, inputRef, focusInput, ...inputProps } = props;
+  const { user, setUser } = useContext(UserContext);
   const [showPassword, setShowPassword] = useState(false);
 
   const handleChange = (e) => {
-    const {value, name}= e.target;
-    setUser((prev) => ({...prev, [name]: value}))
-  }
+    const { value, name } = e.target;
+
+    setUser((prev) => ({ ...prev, [name]: value }));
+
+    const hasNumber = /\d/.test(value);
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+    let isInvalid = false;
+
+    if (value.trim() === "") {
+      isInvalid = true;
+    }
+    else if (
+      props.type === "password" &&
+      (!hasNumber || value.trim().length < 8)
+    ) {
+      isInvalid = true;
+    }
+    else if (props.type === "email" && !emailRegex.test(value) && value.length > 6) {
+      isInvalid = true;
+    }
+
+    if (isInvalid) {
+      e.target.classList.add("errorClass");
+    } else {
+      e.target.classList.remove("errorClass");
+    }
+  };
 
   return (
     <div className="flex flex-col gap-2 relative">
@@ -22,7 +47,8 @@ function FormInput(props) {
         </div>
       </div>
       <input
-      onChange={(e) => handleChange(e)}
+        onChange={(e) => handleChange(e)}
+        value={user?.[props.name] || ""}
         className="form-input border border-2 p-3.5 w-full rounded-full pl-10 pr-20 "
         ref={inputRef}
         onKeyUp={(e) => focusInput(e, props.id)}
@@ -41,7 +67,7 @@ function FormInput(props) {
             onClick={() => {
               setShowPassword((prev) => !prev);
             }}
-            icon={showPassword ? faEye : faEyeSlash}
+            icon={showPassword ? faEyeSlash : faEye}
           />
         </div>
       )}
