@@ -1,18 +1,26 @@
 import React, { useContext, useState } from "react";
-import { UserContext } from "../assets/UserContext";
+import { UserContext } from "../Context/UserContext";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEye, faEyeSlash } from "@fortawesome/free-solid-svg-icons";
+import { handleChange } from "../functions/handleChange";
 
 function FormInput(props) {
-  const { label, icon, content, inputRef, focusInput, ...inputProps } = props;
+  const {
+    label,
+    icon,
+    content,
+    inputRef,
+    focusInput,
+    inputArrayRefs,
+    required,
+    page,
+    section,
+    ...inputProps
+  } = props;
   const { user, setUser } = useContext(UserContext);
   const [showPassword, setShowPassword] = useState(false);
 
-  const handleChange = (e) => {
-    const { value, name } = e.target;
-
-    setUser((prev) => ({ ...prev, [name]: value }));
-
+  const setClasses = (e) => {
     const hasNumber = /\d/.test(value);
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
@@ -20,16 +28,16 @@ function FormInput(props) {
 
     if (value.trim() === "") {
       isInvalid = true;
-    }
-    else if (
+    } else if (
       props.type === "password" &&
       (!hasNumber || value.trim().length < 8)
     ) {
       isInvalid = true;
-    }
-    else if (props.type === "email" && !emailRegex.test(value) && value.length > 6) {
+    } else if (props.type === "email" && !emailRegex.test(value)) {
       isInvalid = true;
     }
+
+    if (!required && required != undefined) isInvalid = false;
 
     if (isInvalid) {
       e.target.classList.add("errorClass");
@@ -38,21 +46,31 @@ function FormInput(props) {
     }
   };
 
+  const handleInputChange = (e) => {
+    handleChange(e, setUser, section);
+    setClasses(e)
+  };
+
   return (
     <div className="flex flex-col gap-2 relative">
-      <div className="flex items-center justify-left gap-2">
-        <label className="font-bold">{label}</label>
+      <label
+        htmlFor={inputProps.name}
+        className="label font-bold flex items-center justify-left gap-2"
+      >
+        <div>{label}</div>
         <div className="flex items-center justify-center">
           <FontAwesomeIcon icon={icon} />
         </div>
-      </div>
+      </label>
+
       <input
-        onChange={(e) => handleChange(e)}
-        value={user?.[props.name] || ""}
-        className="form-input border border-2 p-3.5 w-full rounded-full pl-10 pr-20 "
+        onChange={(e) =>handleInputChange(e)}
+        value={user?.[section][props.name] || ""}
+        className={`form-input border border-2 p-3.5 w-full rounded-full px-10 ${props.type == "password" && "pr-20"} `}
         ref={inputRef}
-        onKeyUp={(e) => focusInput(e, props.id)}
+        onKeyUp={(e) => focusInput && focusInput(e, props.id, inputArrayRefs)}
         {...inputProps}
+        id={inputProps.name}
         type={
           props.type === "password"
             ? showPassword

@@ -1,9 +1,7 @@
 import React, { useState, useRef, useContext } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCalendar } from "@fortawesome/free-solid-svg-icons";
-import { UserContext } from "../assets/UserContext";
-
-//  validacija forme
+import { UserContext } from "../Context/UserContext";
 
 const dobFields = [
   { id: 0, name: "month", placeholder: "mm", maxLength: 2 },
@@ -53,6 +51,10 @@ function DateOfBirthInput() {
     const updatedDob = { ...dob, [name]: truncatedValue };
     setDob(updatedDob);
 
+    const { month, year, day } = updatedDob;
+    const date = new Date(Number(year), Number(month) - 1, Number(day));
+    setUser((prev) => ({ ...prev, ["birthdate"]: date.toLocaleDateString() }));
+
     const nextRef = inputRefs.current[index + 1];
 
     setDob((prev) => ({ ...prev, [name]: truncatedValue }));
@@ -62,15 +64,7 @@ function DateOfBirthInput() {
     }
 
     if (index == 2 && truncatedValue.length == maxLength) {
-      const { month, year, day } = updatedDob;
-      const date = new Date(Number(year), Number(month) - 1, Number(day));
-      
-      if (checkDate(updatedDob)) {
-        setUser((prev) => ({
-          ...prev,
-          ["birthdate"]: date.toLocaleDateString(),
-        }));
-      }
+      checkDate(updatedDob);
     }
   };
 

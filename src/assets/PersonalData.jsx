@@ -3,9 +3,11 @@ import FormInput from "../components/FormInput";
 import { faPen, faEnvelope, faLock } from "@fortawesome/free-solid-svg-icons";
 import DateOfBirthInput from "../components/DateOfBirthInput";
 import FormButton from "../components/FormButton";
-import { UserContext } from "./UserContext";
-
-//form button validation and click
+import { UserContext } from "../Context/UserContext";
+import { PageContext } from "../Context/PageContext";
+import FormHeader from "./FormHeader";
+import { focusInput } from "../functions/FocusInput";
+import { hasErrorClass } from "../functions/hasErrorClass";
 
 const mainDataForm = [
   {
@@ -15,7 +17,6 @@ const mainDataForm = [
     name: "imeiprezime",
     placeholder: "Marko Marković",
     icon: faPen,
-    content: "",
   },
   {
     id: 2,
@@ -24,7 +25,6 @@ const mainDataForm = [
     name: "email",
     placeholder: "mojmail@gmail.com",
     icon: faEnvelope,
-    content: "",
   },
   {
     id: 3,
@@ -37,44 +37,34 @@ const mainDataForm = [
   },
 ];
 
-function MainData() {
+function PersonalData() {
   const inputArrayRefs = useRef([]);
-  const { userData } = useContext(UserContext);
-  const [canClick, setCanClick] = useState(false);
-
-  const focusInput = (e, index) => {
-    e.preventDefault();
-    if (event.keyCode === 13) {
-      inputArrayRefs.current[index + 1]?.focus();
-    }
-  };
+  const { user } = useContext(UserContext);
+  const { page, setPage } = useContext(PageContext);
 
   const validateForm = () => {
-    const mainDiv = document.getElementById("mainDiv");
-    const inputs = mainDiv.querySelectorAll("input");
+    if (!hasErrorClass("personalDiv")) {
+      Object.values(user["personalData"]).forEach((value) => {
+        if (value.trim() == "") return false;
+      });
 
-    let click = true;
-    inputs.forEach((input) => {
-      if (input.classList.contains("errorClass")) setCanClick(click);
-    });
+      return true;
+    }
 
-    setCanClick(click);
+    return false;
   };
 
   return (
-    <div className="mt-8" id="mainDiv">
-      <div className="text-right right-[10%] relative">
-        <div className="font-bold text-4xl">Dobrodošao!</div>
-        <div className="opacity-50 mt-2">
-          Unesi podatke i započni učenje na novi način
-        </div>
-      </div>
+    <div className="mt-8" id="personalDiv">
+      <FormHeader header={"Dobrodošao!"} />
       <div className="flex flex-col gap-2.5 relative left-1/2 translate-x-[-50%] w-[80%] mt-5">
         {mainDataForm.map((obj) => {
           return (
             <FormInput
+              section="personalData"
               key={obj.id}
               {...obj}
+              inputArrayRefs={inputArrayRefs}
               focusInput={focusInput}
               inputRef={(node) => {
                 if (node) {
@@ -96,14 +86,10 @@ function MainData() {
             Uloguj se
           </div>
         </div>
-        <FormButton
-          type="next"
-          validateForm={validateForm}
-          canClick={canClick}
-        />
+        <FormButton type="next" validateForm={validateForm} setPage={setPage} />
       </div>
     </div>
   );
 }
 
-export default MainData;
+export default PersonalData;

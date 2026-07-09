@@ -75,13 +75,39 @@ html {
     animation: buttonClick 0.2s ease-in-out forwards;
 }
 
-input:focus{
-    border: 2.5px solid var(--main-blue);
-
+textarea:focus, input:focus{
+    border: 2.5px solid var(--main-blue) !important;
 }
 
 .errorClass{
     border-color:  red !important;
 }
+
+label{
+    transition: all 0.5s ease-in-out;
+}
+
+.notRequired{
+    border-color: gray;
+    color: gray;
+}
+
+.notRequired:focus{
+    border: 2px solid gray;
+    cursor:not-allowed;
+}
+
+.addImage{
+    transition: all 0.5s ease-in-out;
+}
+
+.addImage:hover{
+   scale: 1.1;
+}
+
+
+/* .flex-col:has(.form-input.errorClass) .label {
+  color: #ef4444; 
+}*/
 
 
